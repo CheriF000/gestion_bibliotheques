@@ -1,0 +1,55 @@
+{% extends 'bibliotheque_app/base.html' %}
+
+{% block title %}{{ action }} un Emprunt{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">{{ action }} un Emprunt</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Livre</label>
+                        {{ form.livre }}
+                        {% if form.livre.errors %}
+                        <div class="text-danger">{{ form.livre.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Pas de livre ? <a href="{% url 'ajouter_livre' %}" target="_blank">Creer un livre</a>
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Date d'Emprunt</label>
+                        {{ form.date_emprunt }}
+                        {% if form.date_emprunt.errors %}
+                        <div class="text-danger">{{ form.date_emprunt.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Date de Retour (optionnel)</label>
+                        {{ form.date_retour }}
+                        {% if form.date_retour.errors %}
+                        <div class="text-danger">{{ form.date_retour.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Laissez vide si le livre n'est pas encore retourne
+                        </small>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'liste_emprunts' %}" class="btn btn-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-dark">{{ action }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

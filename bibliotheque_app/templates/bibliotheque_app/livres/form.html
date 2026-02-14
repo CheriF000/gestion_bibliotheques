@@ -1,0 +1,49 @@
+{% extends 'bibliotheque_app/base.html' %}
+
+{% block title %}{{ action }} un Livre{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">{{ action }} un Livre</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Titre</label>
+                        {{ form.titre }}
+                        {% if form.titre.errors %}
+                            <div class="text-danger">{{ form.titre.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Auteur</label>
+                        {{ form.auteur }}
+                        {% if form.auteur.errors %}
+                            <div class="text-danger">{{ form.auteur.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">ISBN</label>
+                        {{ form.isbn }}
+                        {% if form.isbn.errors %}
+                            <div class="text-danger">{{ form.isbn.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'liste_livres' %}" class="btn btn-secondary">Annuler</a>
+                      <button type="submit" class="btn btn-dark">{{ action }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

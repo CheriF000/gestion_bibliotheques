@@ -1,0 +1,81 @@
+{% extends 'bibliotheque_app/base.html' %}
+
+{% block title %}Liste des Livres{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Liste des Livres</h2>
+    <a href="{% url 'ajouter_livre' %}" class="btn btn-success">Ajouter un livre</a>
+</div>
+
+{% if livres %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>ISBN</th>
+            <th>Disponibilité</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for livre in livres %}
+        <tr>
+            <td>{{ livre.id }}</td>
+            <td><strong>{{ livre.titre }}</strong></td>
+            <td>{{ livre.auteur }}</td>
+            <td>{{ livre.isbn }}</td>
+            <td>
+                {% if livre.est_disponible %}
+                <span class="badge bg-success">Disponible</span>
+                {% else %}
+                <span class="badge bg-danger">Emprunte</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'modifier_livre' livre.id %}" class="btn btn-sm btn-warning">Modifier</a>
+                <a href="{% url 'supprimer_livre' livre.id %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+<nav aria-label="Navigation des pages">
+    <ul class="pagination justify-content-center">
+        {% if livres.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page=1">Premiere</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="?page={{ livres.previous_page_number }}">Precedent</a>
+        </li>
+        {% endif %}
+
+        <li class="page-item active">
+                <span class="page-link">
+                    Page {{ livres.number }} sur {{ livres.paginator.num_pages }}
+                </span>
+        </li>
+
+        {% if livres.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ livres.next_page_number }}">Suivant</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="?page={{ livres.paginator.num_pages }}">Dernière</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% else %}
+<div class="alert alert-info">
+    Aucun livre disponible. <a href="{% url 'ajouter_livre' %}">Ajouter un livre</a>
+</div>
+{% endif %}
+{% endblock %}

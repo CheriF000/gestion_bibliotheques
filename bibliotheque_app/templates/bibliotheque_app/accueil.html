@@ -1,0 +1,68 @@
+{% extends 'bibliotheque_app/base.html' %}
+
+{% block title %}Accueil - Bibliothèque{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4">Tableau de Bord-Bibliotheque</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header bg-secondary text-white">Total de Livres</div>
+            <div class="card-body">
+                <h2 class="card-title">{{ total_livres }}</h2>
+                <p class="card-text">Livres dans la bibliotheque</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header bg-secondary text-white">Livres Disponibles</div>
+            <div class="card-body">
+                <h2 class="card-title">{{ livres_disponibles }}</h2>
+                <p class="card-text">Livres prets à emprunter</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header bg-secondary text-white">Meilleur Auteur</div>
+            <div class="card-body">
+                {% if auteur_top %}
+                <h5 class="card-title">{{ auteur_top.auteur }}</h5>
+                <p class="card-text">{{ auteur_top.nb_livres }} livre(s) publié(s)</p>
+                {% else %}
+                <p class="card-text">Aucun auteur</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Gestion des Livres</h5>
+                <p class="card-text">Ajouter, modifier ou supprimer des livres de la bibliotheque.</p>
+                <a href="{% url 'liste_livres' %}" class="btn btn-dark">Voir les livres</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Gestion des Emprunts</h5>
+                <p class="card-text">Gerer les emprunts et retours de livres.</p>
+                <a href="{% url 'liste_emprunts' %}" class="btn btn-dark">Voir les emprunts</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
